@@ -1,69 +1,227 @@
-import Image from "next/image";
+import { AppShell } from "@/components/shell/app-shell";
+import { CompanyPulse } from "@/components/dashboard/company-pulse";
+import { getCompanyPulseData } from "@/lib/server/pulse";
+import { getShellContext } from "@/lib/server/shell-context";
+import type { CompanyPulseData } from "@/types";
 
-export default function Home() {
+export const metadata = {
+  title: "Company Pulse — Crab Designer Platform",
+  description: "Executive-level venture intelligence, company strategic priorities, and verified execution tracking.",
+};
+
+export default async function HomePage() {
+  const { currentUser } = await getShellContext();
+
+  let pulseData: CompanyPulseData;
+  try {
+    pulseData = await getCompanyPulseData();
+  } catch {
+    // Graceful fallback for unmigrated local dev environment
+    pulseData = {
+      organizationName: "Crab Inc. (Synthetic Test Environment)",
+      timeContext: {
+        formattedDate: new Date().toLocaleDateString("en-US", {
+          weekday: "long",
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+        }),
+        timezone: currentUser.timezone || "America/Los_Angeles",
+        evaluatedAt: new Date().toISOString(),
+      },
+      strategicPriorities: [
+        {
+          id: "sp-1",
+          companyId: "c0000000-0000-0000-0000-000000000001",
+          title: "Accelerate Venture Inception & Discovery",
+          description: "Streamline opportunity reviews and conversion of high-signal creator submissions into operating ventures.",
+          timeHorizon: "Q4 2026",
+          status: "active",
+          priority: "critical",
+          targetMetric: "4 Live Prototypes",
+          currentMetricValue: "2 Live",
+          ownerId: "a0000000-0000-0000-0000-000000000001",
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+        },
+        {
+          id: "sp-2",
+          companyId: "c0000000-0000-0000-0000-000000000001",
+          title: "Append-Only Event Ledger & Causal Traceability",
+          description: "Deliver ACID-compliant audit integrity and causal workflow linking across all operations.",
+          timeHorizon: "Q4 2026",
+          status: "active",
+          priority: "high",
+          targetMetric: "100% Atomic Coverage",
+          currentMetricValue: "16 / 16 Mutations Verified",
+          ownerId: "a0000000-0000-0000-0000-000000000002",
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+        },
+      ],
+      ventures: [
+        {
+          id: "v0000000-0000-0000-0000-000000000001",
+          companyId: "c0000000-0000-0000-0000-000000000001",
+          name: "Odyssey Learning",
+          slug: "odyssey-learning",
+          description: "Adaptive education and interactive curriculum tools for primary STEM.",
+          status: "building",
+          origin: "internal",
+          sourceSubmissionId: null,
+          objectiveId: null,
+          leadId: "a0000000-0000-0000-0000-000000000001",
+          projectCount: 1,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+        },
+        {
+          id: "v0000000-0000-0000-0000-000000000002",
+          companyId: "c0000000-0000-0000-0000-000000000001",
+          name: "Pulse Developer Platform",
+          slug: "pulse-dev",
+          description: "Append-only immutable event ledger and workflow graph infrastructure.",
+          status: "scaling",
+          origin: "internal",
+          sourceSubmissionId: null,
+          objectiveId: null,
+          leadId: "a0000000-0000-0000-0000-000000000002",
+          projectCount: 2,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+        },
+      ],
+      activeProjects: [
+        {
+          id: "b0000000-0000-0000-0000-000000000001",
+          name: "LearnPath",
+          purpose: "Adaptive learning system for primary and secondary STEM education.",
+          divisionId: "d0000000-0000-0000-0000-000000000001",
+          ventureId: "v0000000-0000-0000-0000-000000000001",
+          ownerId: "a0000000-0000-0000-0000-000000000001",
+          status: "active",
+          currentCycleId: null,
+          visibility: "company",
+          color: "amber",
+          icon: "BookOpen",
+          enabledSections: ["overview", "work", "updates", "notes", "research", "decisions", "metrics", "history"],
+          githubRepoId: null,
+          githubOwner: null,
+          githubRepoName: null,
+          githubRepoUrl: null,
+          githubDefaultBranch: "main",
+          githubVisibility: "public",
+          githubPushedAt: null,
+          githubSyncedAt: null,
+          githubSyncStatus: "pending",
+          githubSyncError: null,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+        },
+        {
+          id: "b0000000-0000-0000-0000-000000000002",
+          name: "FinPulse",
+          purpose: "Real-time liquidity and automated treasury analytics for growth ventures.",
+          divisionId: "d0000000-0000-0000-0000-000000000002",
+          ventureId: "v0000000-0000-0000-0000-000000000002",
+          ownerId: "a0000000-0000-0000-0000-000000000002",
+          status: "active",
+          currentCycleId: null,
+          visibility: "company",
+          color: "blue",
+          icon: "BarChart3",
+          enabledSections: ["overview", "work", "updates", "notes", "research", "decisions", "metrics", "history"],
+          githubRepoId: null,
+          githubOwner: null,
+          githubRepoName: null,
+          githubRepoUrl: null,
+          githubDefaultBranch: "main",
+          githubVisibility: "public",
+          githubPushedAt: null,
+          githubSyncedAt: null,
+          githubSyncStatus: "pending",
+          githubSyncError: null,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+        },
+        {
+          id: "b0000000-0000-0000-0000-000000000003",
+          name: "HealthBridge",
+          purpose: "Integrated clinical data interoperability and patient intake gateway.",
+          divisionId: "d0000000-0000-0000-0000-000000000003",
+          ventureId: null,
+          ownerId: "a0000000-0000-0000-0000-000000000001",
+          status: "active",
+          currentCycleId: null,
+          visibility: "project",
+          color: "emerald",
+          icon: "HeartPulse",
+          enabledSections: ["overview", "work", "updates", "notes", "research", "decisions", "metrics", "history"],
+          githubRepoId: null,
+          githubOwner: null,
+          githubRepoName: null,
+          githubRepoUrl: null,
+          githubDefaultBranch: "main",
+          githubVisibility: "public",
+          githubPushedAt: null,
+          githubSyncedAt: null,
+          githubSyncStatus: "pending",
+          githubSyncError: null,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+        },
+      ],
+      projectHealthMap: {
+        "b0000000-0000-0000-0000-000000000001": {
+          projectId: "b0000000-0000-0000-0000-000000000001",
+          overallStatus: "on-track",
+          blockedItems: 0,
+          overdueItems: 0,
+          activeItems: 3,
+          completedThisCycle: 8,
+          lastActivityAt: new Date().toISOString(),
+          evidence: ["Deliverables active"],
+        },
+        "b0000000-0000-0000-0000-000000000002": {
+          projectId: "b0000000-0000-0000-0000-000000000002",
+          overallStatus: "on-track",
+          blockedItems: 0,
+          overdueItems: 0,
+          activeItems: 5,
+          completedThisCycle: 12,
+          lastActivityAt: new Date().toISOString(),
+          evidence: ["Production pipeline active"],
+        },
+      },
+      attentionRequired: {
+        overdueMilestones: [],
+        blockers: [],
+        pendingDecisions: [],
+        integrationFailures: [],
+      },
+      recentActivity: [],
+      dataFreshness: {
+        internalDbStatus: "degraded",
+        lastDbSync: new Date().toISOString(),
+        engineeringSync: {
+          provider: "github",
+          status: "pending_setup",
+          lastSyncAt: null,
+          message: "Synthetic fallback mode: Database connection unverified. Configure Supabase and GitHub credentials to stream live evidence.",
+          documentationUrl: "/engineering",
+        },
+      },
+      metrics: [],
+    };
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <AppShell
+      currentUser={currentUser}
+      projects={pulseData.activeProjects}
+      ventures={pulseData.ventures}
+    >
+      <CompanyPulse currentUser={currentUser} pulseData={pulseData} />
+    </AppShell>
   );
 }

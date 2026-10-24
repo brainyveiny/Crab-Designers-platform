@@ -1,6 +1,4 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
+# Dependencies
 /node_modules
 /.pnp
 .pnp.*
@@ -10,32 +8,63 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
+# Testing and coverage
 /coverage
+*.lcov
 
-# next.js
+# Next.js build output and caches
 /.next/
 /out/
-
-# production
 /build
+/dist
 
-# misc
-.DS_Store
-*.pem
+# Environment variables & secrets
+.env
+.env.*
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+# Explicitly allow safe sanitized example configurations
+!.env.example
+!.env.local.example
 
-# debug
+# Supabase CLI temporary storage
+supabase/.temp/
+.supabase/
+
+# Backups, snapshots, and local databases
+/backups/
+*.bak
+*.backup
+*.dump
+*.sql.dump
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs and crash dumps
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
-
-# vercel
-.vercel
-
-# typescript
+# TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Vercel deployment cache
+.vercel
+
+# Operating system and editor metadata
+.DS_Store
+Thumbs.db
+*.pem
+*.key
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.sublime-project
+*.sublime-workspace
