@@ -57,13 +57,20 @@ export async function proxy(request: NextRequest) {
   });
 
   const isDevPersonaAllowed =
-    process.env.NODE_ENV !== "production" || process.env.ALLOW_DEV_PERSONAS === "true";
+    process.env.NODE_ENV !== "production" || process.env.ALLOW_DEV_PERSONAS === "true" ||
+    (process.env.VERCEL_ENV === "preview" && process.env.CRAB_DIRECT_ENTRY === "true");
   const devUserId = isDevPersonaAllowed
     ? request.cookies.get("crab_dev_user_id")?.value
     : undefined;
 
   let user = null;
-  if (devUserId) {
+  // Testing only: direct entry, no login barrier. Local dev or temporary Vercel preview. Never production.
+  const localDirectEntry =
+    (process.env.NODE_ENV === "development" && process.env.CRAB_DIRECT_ENTRY !== "false") ||
+    (process.env.VERCEL_ENV === "preview" && process.env.CRAB_DIRECT_ENTRY === "true");
+  if (localDirectEntry) {
+    user = { id: "a0000000-0000-0000-0000-000000000001" };
+  } else if (devUserId) {
     user = { id: devUserId };
   } else {
     try {

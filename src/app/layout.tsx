@@ -32,11 +32,18 @@ export default function RootLayout({
     >
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#121418" />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f6f6" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141414" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
+                try {
+                  var stored = localStorage.getItem('crab_theme');
+                  var theme = (stored === 'light' || stored === 'dark') ? stored
+                    : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+                  document.documentElement.setAttribute('data-theme', theme);
+                } catch(e) {}
                 // 1. Intercept console.error for browser extension hydration mismatches
                 try {
                   var origErr = console.error;

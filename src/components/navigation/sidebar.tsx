@@ -187,25 +187,28 @@ export function Sidebar({
         { id: "activity", label: "Activity", href: "/activity", icon: <Icons.Activity /> },
       ]
     : [
-        { id: "pulse", label: "Company Pulse", href: "/", icon: <Icons.Pulse /> },
-        { id: "strategy", label: "Strategy", href: "/strategy", icon: <Icons.Strategy /> },
-        { id: "portfolio", label: "Portfolio", href: "/portfolio", icon: <Icons.Portfolio /> },
-        { id: "engineering", label: "Engineering", href: "/engineering", icon: <Icons.Engineering /> },
-        { id: "opportunities", label: "Opportunities", href: "/submissions", icon: <Icons.Inbox /> },
-        ...(canReview
-          ? [
-              {
-                id: "review",
-                label: "Review Queue",
-                href: "/review",
-                icon: <Icons.Review />,
-              },
-            ]
-          : []),
-        { id: "team", label: "People & Teams", href: "/team", icon: <Icons.Team /> },
-        { id: "finance", label: "Resources & Finance", href: "/finance", icon: <Icons.Finance /> },
-        { id: "integrations", label: "Integrations", href: "/integrations", icon: <Icons.Integrations /> },
+        { id: "today", label: "Today — Crab House", href: "/", icon: <Icons.Home /> },
+        { id: "seniors", label: "Seniors room", href: "/seniors", icon: <Icons.Portfolio /> },
+        { id: "tickets", label: "Tickets", href: "/tickets", icon: <Icons.Inbox /> },
+        { id: "teams", label: "Teams", href: "/teams", icon: <Icons.Team /> },
+        { id: "channels", label: "Channels", href: "/channels", icon: <Icons.Inbox /> },
+        { id: "log", label: "Log", href: "/log", icon: <Icons.Activity /> },
       ];
+
+  // Other HQ rooms stay available, quieter, until they are needed daily.
+  const laterNav: NavItem[] = isCreator ? [] : [
+    { id: "hq", label: "HQ Control", href: "/hq", icon: <Icons.Pulse /> },
+    { id: "incidents", label: "Incidents & Releases", href: "/incidents", icon: <Icons.Activity /> },
+    { id: "staff", label: "Staff & Backup", href: "/staff", icon: <Icons.Team /> },
+    { id: "portfolio", label: "Portfolio", href: "/portfolio", icon: <Icons.Portfolio /> },
+    { id: "finance", label: "Finance", href: "/finance", icon: <Icons.Finance /> },
+    { id: "strategy", label: "Strategy", href: "/strategy", icon: <Icons.Strategy /> },
+    { id: "engineering", label: "Engineering", href: "/engineering", icon: <Icons.Engineering /> },
+    { id: "opportunities", label: "Opportunities", href: "/submissions", icon: <Icons.Inbox /> },
+    ...(canReview ? [{ id: "review", label: "Review Queue", href: "/review", icon: <Icons.Review /> }] : []),
+    { id: "team", label: "People", href: "/team", icon: <Icons.Team /> },
+    { id: "integrations", label: "Integrations", href: "/integrations", icon: <Icons.Integrations /> },
+  ];
 
   const bottomNav: NavItem[] = [
     { id: "settings", label: "Settings & Access", href: "/settings", icon: <Icons.Settings /> },
@@ -284,6 +287,17 @@ export function Sidebar({
             />
           ))}
         </div>
+
+        {laterNav.length > 0 && (!collapsed || isMobile) && (
+          <div className="pt-2">
+            <div className="px-2 mb-1 text-[11px] font-medium text-[var(--text-tertiary)]">More rooms · later</div>
+            <div className="space-y-0.5 opacity-70">
+              {laterNav.map((item) => (
+                <NavItemRow key={item.id} item={item} active={pathname.startsWith(item.href)} collapsed={false} onClick={onCloseMobile} />
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Projects section */}
         {(!collapsed || isMobile) && activeProjects.length > 0 && (
@@ -373,7 +387,7 @@ function NavItemRow({
       onClick={onClick}
       className={cn(
         "flex items-center gap-2.5 px-2.5 rounded-[var(--radius-sm)]",
-        "h-8 text-[14px] font-medium transition-colors duration-[var(--duration-fast)]",
+        "h-9 text-[13.5px] font-normal transition-colors duration-[var(--duration-fast)]",
         "relative group",
         active
           ? "bg-[var(--bg-active)] text-[var(--text-primary)] font-semibold shadow-xs border border-[var(--border-subtle)]"
@@ -510,7 +524,7 @@ export function Header({
   }
 
   return (
-    <header className="px-6 lg:px-10 py-5 sm:py-6 border-b border-[var(--border-subtle)] shrink-0 bg-[var(--bg-base)] w-full">
+    <header className="px-6 lg:px-12 py-7 sm:py-9 border-b border-[var(--border-subtle)] shrink-0 bg-[var(--bg-base)] w-full">
       <div className="w-full max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="min-w-0 space-y-1">
           {breadcrumbs && breadcrumbs.length > 0 && (
@@ -534,7 +548,7 @@ export function Header({
               ))}
             </nav>
           )}
-          <h1 className="text-[26px] sm:text-[30px] font-bold text-[var(--text-primary)] tracking-tight leading-tight">
+          <h1 className="text-[24px] sm:text-[28px] font-semibold text-[var(--text-primary)] tracking-tight leading-tight">
             {title}
           </h1>
           {subtitle && (

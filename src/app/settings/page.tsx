@@ -23,7 +23,7 @@ function subscribe(callback: () => void) {
 
 function getThemeSnapshot(): string {
   if (typeof window === "undefined") return "dark";
-  return localStorage.getItem("crab_theme") || "dark";
+  return localStorage.getItem("crab_theme") || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
 }
 
 function getTransparencySnapshot(): boolean {

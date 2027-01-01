@@ -74,8 +74,8 @@ export function formatPercent(value: number, decimals = 1): string {
 /** Determine a consistent avatar color from a name string. */
 export function avatarColor(name: string): string {
   const colors = [
-    "#e87040", "#3b82f6", "#22c55e", "#f59e0b",
-    "#a855f7", "#ec4899", "#14b8a6", "#f97316",
+    "#737373", "#8c8c8c", "#595959", "#a3a3a3",
+    "#666666", "#7a7a7a", "#4d4d4d", "#949494",
   ];
   let hash = 0;
   for (let i = 0; i < name.length; i++) {

@@ -62,7 +62,7 @@ export function AppShell({
   // Sync theme & reduce-transparency preferences from user preferences or localStorage
   useEffect(() => {
     try {
-      const storedTheme = localStorage.getItem("crab_theme") || currentUser.preferences?.theme || "dark";
+      const storedTheme = localStorage.getItem("crab_theme") || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
       const storedTransparency = localStorage.getItem("crab_reduce_transparency") ?? String(currentUser.preferences?.reduceTransparency ?? false);
 
       document.documentElement.setAttribute("data-theme", storedTheme);
