@@ -101,12 +101,18 @@ export interface AuthenticatedSession {
 export const verifySession = cache(async (): Promise<AuthenticatedSession> => {
   try {
     const isDevPersonaAllowed =
-      process.env.NODE_ENV !== "production" || process.env.ALLOW_DEV_PERSONAS === "true";
+      process.env.NODE_ENV !== "production" || process.env.ALLOW_DEV_PERSONAS === "true" || (process.env.VERCEL_ENV === "preview" && process.env.CRAB_DIRECT_ENTRY === "true");
     if (isDevPersonaAllowed) {
       const cookieStore = await cookies();
       const devUserId = cookieStore.get("crab_dev_user_id")?.value;
       if (devUserId && SYNTHETIC_SEED_USERS[devUserId]) {
         return SYNTHETIC_SEED_USERS[devUserId];
+      }
+      // Testing only: direct entry as synthetic founder, no login page.
+      // Local development, or temporary Vercel preview with CRAB_DIRECT_ENTRY=true. Never production.
+      if ((process.env.NODE_ENV === "development" && process.env.CRAB_DIRECT_ENTRY !== "false") ||
+          (process.env.VERCEL_ENV === "preview" && process.env.CRAB_DIRECT_ENTRY === "true")) {
+        return SYNTHETIC_SEED_USERS["a0000000-0000-0000-0000-000000000001"];
       }
     }
   } catch {

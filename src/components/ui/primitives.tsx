@@ -47,7 +47,7 @@ const variantStyles: Record<ButtonVariant, string> = {
   danger:
     "bg-[var(--danger-subtle)] text-[var(--danger)] border border-[var(--border-danger)] hover:bg-[var(--danger)] hover:text-white active:scale-[0.98]",
   brand:
-    "bg-[var(--brand)] text-white hover:bg-[var(--brand-hover)] shadow-sm active:scale-[0.98]",
+    "bg-[var(--brand)] text-[var(--text-inverse)] hover:bg-[var(--brand-hover)] shadow-sm active:scale-[0.98]",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
@@ -592,8 +592,8 @@ const freshnessConfig: Record<
   MetricFreshness,
   { label: string; color: string }
 > = {
-  fresh: { label: "Up to date", color: "#10b981" },
-  stale: { label: "Stale data", color: "#f59e0b" },
+  fresh: { label: "Up to date", color: "var(--text-secondary)" },
+  stale: { label: "Stale data", color: "var(--text-tertiary)" },
   unavailable: { label: "Unavailable", color: "var(--text-tertiary)" },
 };
 

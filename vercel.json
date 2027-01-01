@@ -1,0 +1,5 @@
+{
+  "env": {
+    "CRAB_DIRECT_ENTRY": "true"
+  }
+}

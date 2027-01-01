@@ -68,3 +68,6 @@ Thumbs.db
 .idea/
 *.sublime-project
 *.sublime-workspace
+
+# Local HQ persisted demo state (Phase 5)
+/.data/
